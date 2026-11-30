@@ -143,6 +143,18 @@
   <p id="statusLoginDKM"></p>
 </div>
 
+<div id="areaLogoutDKM"
+  style="display:none;text-align:right;max-width:1000px;margin:15px auto;">
+
+  <button
+    type="button"
+    id="btnLogoutDKM"
+    style="background:#c0392b;color:white;padding:10px 20px;border:0;border-radius:8px;cursor:pointer;">
+    🚪 Logout / Keluar
+  </button>
+
+</div>
+
 <div id="formTransaksiDKM" class="section"
      style="max-width:650px;margin:20px auto;display:none;">
 
@@ -887,7 +899,7 @@ document.getElementById('formLoginDKM')
       }
 
       localStorage.setItem('tokenDKM', data.token);
-
+      document.getElementById('areaLogoutDKM').style.display = 'block';
       status.textContent = 'Login DKM berhasil!';
 
       document.getElementById('formTransaksiDKM').style.display = 'block';
@@ -911,6 +923,33 @@ document.getElementById('formLoginDKM')
     } catch (error) {
       status.textContent = 'Login gagal: ' + error.message;
     }
+  });
+
+document.getElementById('btnLogoutDKM')
+  .addEventListener('click', function() {
+
+    const konfirmasi = confirm('Apakah Anda yakin ingin logout?');
+
+    if (!konfirmasi) return;
+
+    localStorage.removeItem('tokenDKM');
+
+    document.getElementById('areaLogoutDKM').style.display = 'none';
+
+    document.getElementById('formTransaksiDKM').style.display = 'none';
+    document.getElementById('riwayatDKM').style.display = 'none';
+    document.getElementById('panelInformasiDKM').style.display = 'none';
+    document.getElementById('panelAnggotaDKM').style.display = 'none';
+
+    document.getElementById('formLoginDKM').style.display = 'block';
+
+    document.getElementById('usernameDKM').value = '';
+    document.getElementById('passwordDKM').value = '';
+
+    document.getElementById('statusLoginDKM').textContent =
+      'Anda sudah logout. Silakan login kembali.';
+
+    window.scrollTo(0, 0);
   });
 
 
