@@ -1247,6 +1247,89 @@ document.getElementById('formAnggotaDKM')
       status.textContent = 'Gagal: ' + error.message;
     }
   });
+  async function editAnggotaDKM(id) {
+  const token = localStorage.getItem('tokenDKM');
+
+  try {
+    const response = await fetch('/api/proxy', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        action: 'getAnggotaDKM',
+        token: token
+      })
+    });
+
+    const hasil = await response.json();
+
+    if (!hasil.success) {
+      throw new Error(hasil.message || 'Gagal mengambil data anggota.');
+    }
+
+    const anggota = hasil.anggota.find(item =>
+      String(item.id) === String(id)
+    );
+
+    if (!anggota) {
+      alert('Data anggota tidak ditemukan.');
+      return;
+    }
+
+    document.getElementById('editIdAnggotaDKM').value = anggota.id;
+    document.getElementById('namaAnggotaDKM').value = anggota.nama;
+    document.getElementById('jabatanAnggotaDKM').value = anggota.jabatan;
+    document.getElementById('waAnggotaDKM').value = anggota.noWa;
+    document.getElementById('statusAnggotaDKM').value = anggota.status;
+    document.getElementById('hakAksesAnggotaDKM').value = anggota.hakAkses;
+
+    document.getElementById('statusFormAnggotaDKM').textContent =
+      'Silakan ubah data anggota, lalu klik Simpan Anggota.';
+
+    document.getElementById('formAnggotaDKM').scrollIntoView({
+      behavior: 'smooth'
+    });
+
+  } catch (error) {
+    alert('Gagal membuka data anggota: ' + error.message);
+  }
+}
+
+
+async function hapusAnggotaDKM(id) {
+  if (!confirm('Apakah Anda yakin ingin menghapus anggota ini?')) {
+    return;
+  }
+
+  const token = localStorage.getItem('tokenDKM');
+
+  try {
+    const response = await fetch('/api/proxy', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        action: 'hapusAnggotaDKM',
+        token: token,
+        id: id
+      })
+    });
+
+    const hasil = await response.json();
+
+    if (!hasil.success) {
+      throw new Error(hasil.message || 'Gagal menghapus anggota.');
+    }
+
+    alert(hasil.message);
+    muatAnggotaDKM();
+
+  } catch (error) {
+    alert('Gagal menghapus anggota: ' + error.message);
+  }
+}
 document.getElementById('formInformasiDKM').addEventListener('submit', async (e) => {
   e.preventDefault();
 
