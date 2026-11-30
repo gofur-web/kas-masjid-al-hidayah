@@ -1178,7 +1178,61 @@ async function muatAnggotaDKM() {
       escapeHTML(error.message) + '</p>';
   }
 }
+document.getElementById('formAnggotaDKM')
+  .addEventListener('submit', async function(e) {
+    e.preventDefault();
 
+    const status = document.getElementById('statusFormAnggotaDKM');
+    const token = localStorage.getItem('tokenDKM');
+
+    if (!token) {
+      status.textContent = 'Silakan login DKM terlebih dahulu.';
+      return;
+    }
+
+    const id = document.getElementById('editIdAnggotaDKM').value;
+
+    const dataAnggota = {
+      nama: document.getElementById('namaAnggotaDKM').value,
+      jabatan: document.getElementById('jabatanAnggotaDKM').value,
+      noWa: document.getElementById('waAnggotaDKM').value,
+      status: document.getElementById('statusAnggotaDKM').value,
+      hakAkses: document.getElementById('hakAksesAnggotaDKM').value
+    };
+
+    status.textContent = 'Menyimpan data anggota...';
+
+    try {
+      const response = await fetch('/api/proxy', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          action: id ? 'editAnggotaDKM' : 'tambahAnggotaDKM',
+          token: token,
+          id: id,
+          data: dataAnggota
+        })
+      });
+
+      const hasil = await response.json();
+
+      if (!hasil.success) {
+        throw new Error(hasil.message || 'Gagal menyimpan anggota.');
+      }
+
+      status.textContent = hasil.message;
+
+      document.getElementById('formAnggotaDKM').reset();
+      document.getElementById('editIdAnggotaDKM').value = '';
+
+      muatAnggotaDKM();
+
+    } catch (error) {
+      status.textContent = 'Gagal: ' + error.message;
+    }
+  });
 document.getElementById('formInformasiDKM').addEventListener('submit', async (e) => {
   e.preventDefault();
 
