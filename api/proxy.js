@@ -46,6 +46,7 @@ export default async function handler(req, res) {
         'editTransaksi',
         'hapusTransaksi',
          'getInformasiDKM',
+         'getAnggotaDKM',
         'tambahInformasiDKM',
         'editInformasiDKM',
         'hapusInformasiDKM'
