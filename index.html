@@ -1213,6 +1213,7 @@ function escapeHTML(teks) {
   }
 }
  
+
 async function muatAnggotaDKM() {
   const daftar = document.getElementById('daftarAnggotaDKM');
   const token = localStorage.getItem('tokenDKM');
@@ -1247,33 +1248,64 @@ async function muatAnggotaDKM() {
       return;
     }
 
-    daftar.innerHTML = hasil.anggota.map(item => `
-      <div style="background:#f5f8f6;padding:16px;
-        border-radius:10px;margin-bottom:12px;">
+    daftar.innerHTML = `
+      <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+        gap:10px;
+      ">
+        ${hasil.anggota.map(item => `
+          <div style="
+            background:#f5f8f6;
+            padding:12px;
+            border-radius:9px;
+            border:1px solid #e0e8e3;
+          ">
 
-        <h3>${escapeHTML(item.nama)}</h3>
+            <h3 style="margin:0 0 7px;font-size:16px;">
+              ${escapeHTML(item.nama)}
+            </h3>
 
-<p>Jabatan: ${escapeHTML(item.jabatan)}</p>
-<p>No. WhatsApp: ${escapeHTML(item.noWa)}</p>
-<p>Status: ${escapeHTML(item.status)}</p>
-<p>Hak Akses: ${escapeHTML(item.hakAkses)}</p>
+            <p style="margin:3px 0;font-size:13px;">
+              ${escapeHTML(item.jabatan)}
+            </p>
 
-<div style="display:flex;gap:8px;margin-top:12px;">
+            <p style="margin:3px 0;font-size:12px;color:#666;">
+              WA: ${escapeHTML(item.noWa || '-')}
+            </p>
 
-  <button type="button"
-    onclick="editAnggotaDKM('${escapeHTML(item.id)}')"
-    style="padding:8px 14px;background:#1769aa;color:white;border:0;border-radius:6px;">
-    Edit
-  </button>
+            <p style="margin:3px 0;font-size:12px;">
+              Status: ${escapeHTML(item.status)}
+            </p>
 
-  <button type="button"
-    onclick="hapusAnggotaDKM('${escapeHTML(item.id)}')"
-    style="padding:8px 14px;background:#c62828;color:white;border:0;border-radius:6px;">
-    Hapus
-  </button>
+            <p style="margin:3px 0;font-size:12px;">
+              Akses: ${escapeHTML(item.hakAkses)}
+            </p>
 
+            <div style="
+              display:flex;
+              gap:6px;
+              margin-top:9px;
+            ">
+              <button type="button"
+                onclick="editAnggotaDKM('${escapeHTML(item.id)}')"
+                style="padding:6px 12px;background:#1769aa;
+                color:white;border:0;border-radius:5px;">
+                Edit
+              </button>
+
+              <button type="button"
+                onclick="hapusAnggotaDKM('${escapeHTML(item.id)}')"
+                style="padding:6px 12px;background:#c62828;
+                color:white;border:0;border-radius:5px;">
+                Hapus
+              </button>
+            </div>
+
+          </div>
+        `).join('')}
       </div>
-    `).join('');
+    `;
 
   } catch (error) {
     daftar.innerHTML =
@@ -1281,64 +1313,7 @@ async function muatAnggotaDKM() {
       escapeHTML(error.message) + '</p>';
   }
 }
-document.getElementById('formAnggotaDKM')
-  .addEventListener('submit', async function(e) {
-    e.preventDefault();
 
-    const status = document.getElementById('statusFormAnggotaDKM');
-    const token = localStorage.getItem('tokenDKM');
-
-    if (!token) {
-      status.textContent = 'Silakan login DKM terlebih dahulu.';
-      return;
-    }
-
-    const id = document.getElementById('editIdAnggotaDKM').value;
-
-  const dataAnggota = {
-  nama: document.getElementById('namaAnggotaDKM').value,
-  jabatan: document.getElementById('jabatanAnggotaDKM').value,
-  noWa: document.getElementById('waAnggotaDKM').value,
-  status: document.getElementById('statusAnggotaDKM').value,
-  hakAkses: document.getElementById('hakAksesAnggotaDKM').value,
-  username: document.getElementById('usernameAnggotaDKM').value,
-  password: document.getElementById('passwordAnggotaDKM').value,
-  pin: document.getElementById('pinAnggotaDKM').value
-};
-
-    status.textContent = 'Menyimpan data anggota...';
-
-    try {
-      const response = await fetch('/api/proxy', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          action: id ? 'editAnggotaDKM' : 'tambahAnggotaDKM',
-          token: token,
-          id: id,
-          data: dataAnggota
-        })
-      });
-
-      const hasil = await response.json();
-
-      if (!hasil.success) {
-        throw new Error(hasil.message || 'Gagal menyimpan anggota.');
-      }
-
-      status.textContent = hasil.message;
-
-      document.getElementById('formAnggotaDKM').reset();
-      document.getElementById('editIdAnggotaDKM').value = '';
-
-      muatAnggotaDKM();
-
-    } catch (error) {
-      status.textContent = 'Gagal: ' + error.message;
-    }
-  });
   async function editAnggotaDKM(id) {
   const token = localStorage.getItem('tokenDKM');
 
