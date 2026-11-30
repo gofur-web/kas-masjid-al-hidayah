@@ -108,22 +108,36 @@
   <h2>🔐 Login Pengurus DKM</h2>
   <p>Masukkan PIN untuk mengakses pengelolaan kas masjid.</p>
 
-  <form id="formLoginDKM">
-    <input
-  type="password"
-  id="pinDKM"
-  inputmode="text"
-  autocomplete="current-password"
-  placeholder="Masukkan password DKM"
-  required
-  style="width:100%;padding:12px;margin:8px 0 15px;"
->
-    <button
-      type="submit"
-      style="width:100%;padding:12px;background:#126b45;color:white;border:0;border-radius:8px;cursor:pointer;"
-    >
-      Login DKM
-    </button>
+  
+<form id="formLoginDKM">
+
+  <input
+    type="text"
+    id="usernameDKM"
+    autocomplete="username"
+    placeholder="Masukkan username"
+    required
+    style="width:100%;padding:12px;margin:8px 0 12px;"
+  >
+
+  <input
+    type="password"
+    id="passwordDKM"
+    autocomplete="current-password"
+    placeholder="Masukkan password"
+    required
+    style="width:100%;padding:12px;margin:8px 0 15px;"
+  >
+
+  <button
+    type="submit"
+    style="width:100%;padding:12px;background:#126b45;color:white;border:0;border-radius:8px;cursor:pointer;"
+  >
+    Login DKM
+  </button>
+
+</form>
+
   </form>
 
   <p id="statusLoginDKM"></p>
@@ -255,6 +269,26 @@
   <input type="text" id="waAnggotaDKM"
     placeholder="Contoh: 0812xxxx"
     style="width:100%;padding:10px;margin:6px 0 12px;">
+  
+<label>Username Login</label>
+<input
+  type="text"
+  id="usernameAnggotaDKM"
+  placeholder="Contoh: bendahara01"
+  minlength="4"
+  required
+  style="width:100%;padding:10px;margin-bottom:12px;"
+>
+
+<label>Password Login (minimal 8 karakter)</label>
+<input
+  type="password"
+  id="passwordAnggotaDKM"
+  placeholder="Masukkan password"
+  minlength="8"
+  style="width:100%;padding:10px;margin-bottom:12px;"
+>
+
 <label>PIN Login Anggota (minimal 6 digit)</label>
 <input
   type="password"
@@ -1220,6 +1254,8 @@ document.getElementById('formAnggotaDKM')
   noWa: document.getElementById('waAnggotaDKM').value,
   status: document.getElementById('statusAnggotaDKM').value,
   hakAkses: document.getElementById('hakAksesAnggotaDKM').value,
+  username: document.getElementById('usernameAnggotaDKM').value,
+  password: document.getElementById('passwordAnggotaDKM').value,
   pin: document.getElementById('pinAnggotaDKM').value
 };
 
