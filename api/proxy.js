@@ -47,9 +47,13 @@ export default async function handler(req, res) {
         'hapusTransaksi',
          'getInformasiDKM',
          'getAnggotaDKM',
+        'tambahAnggotaDKM',
+        'editAnggotaDKM',
+        'hapusAnggotaDKM'
         'tambahInformasiDKM',
         'editInformasiDKM',
         'hapusInformasiDKM'
+        
       ].includes(body.action)) {
         return res.status(400).json({
           success: false,
