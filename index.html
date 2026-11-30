@@ -1164,10 +1164,24 @@ async function muatAnggotaDKM() {
 
         <h3>${escapeHTML(item.nama)}</h3>
 
-        <p>Jabatan: ${escapeHTML(item.jabatan)}</p>
-        <p>No. WhatsApp: ${escapeHTML(item.noWa)}</p>
-        <p>Status: ${escapeHTML(item.status)}</p>
-        <p>Hak Akses: ${escapeHTML(item.hakAkses)}</p>
+<p>Jabatan: ${escapeHTML(item.jabatan)}</p>
+<p>No. WhatsApp: ${escapeHTML(item.noWa)}</p>
+<p>Status: ${escapeHTML(item.status)}</p>
+<p>Hak Akses: ${escapeHTML(item.hakAkses)}</p>
+
+<div style="display:flex;gap:8px;margin-top:12px;">
+
+  <button type="button"
+    onclick="editAnggotaDKM('${escapeHTML(item.id)}')"
+    style="padding:8px 14px;background:#1769aa;color:white;border:0;border-radius:6px;">
+    Edit
+  </button>
+
+  <button type="button"
+    onclick="hapusAnggotaDKM('${escapeHTML(item.id)}')"
+    style="padding:8px 14px;background:#c62828;color:white;border:0;border-radius:6px;">
+    Hapus
+  </button>
 
       </div>
     `).join('');
