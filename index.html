@@ -856,14 +856,16 @@ function editInformasiDKM(id) {
     alert('Gagal menghapus informasi: ' + error.message);
   }
 }
+
 document.getElementById('formLoginDKM')
   .addEventListener('submit', async function(e) {
     e.preventDefault();
 
-    const pin = document.getElementById('pinDKM').value;
+    const username = document.getElementById('usernameDKM').value.trim();
+    const password = document.getElementById('passwordDKM').value;
     const status = document.getElementById('statusLoginDKM');
 
-    status.textContent = 'Memeriksa PIN...';
+    status.textContent = 'Memeriksa username dan password...';
 
     try {
       const response = await fetch('/api/proxy', {
@@ -872,39 +874,45 @@ document.getElementById('formLoginDKM')
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          action: 'loginDKM',
-          pin: pin
+          action: 'loginUsernamePasswordDKM',
+          username: username,
+          password: password
         })
       });
 
       const data = await response.json();
 
       if (!data.success) {
-        throw new Error(data.error || 'PIN salah');
+        throw new Error(data.error || 'Username atau password salah.');
       }
 
       localStorage.setItem('tokenDKM', data.token);
 
       status.textContent = 'Login DKM berhasil!';
+
       document.getElementById('formTransaksiDKM').style.display = 'block';
-document.getElementById('riwayatDKM').style.display = 'block';
-document.getElementById('panelInformasiDKM').style.display = 'block';
-document.getElementById('panelAnggotaDKM').style.display = 'block';
+      document.getElementById('riwayatDKM').style.display = 'block';
+      document.getElementById('panelInformasiDKM').style.display = 'block';
+      document.getElementById('panelAnggotaDKM').style.display = 'block';
 
-muatRiwayatDKM();
-muatInformasiDKM();
-muatAnggotaDKM();
+      muatRiwayatDKM();
+      muatInformasiDKM();
+      muatAnggotaDKM();
 
-document.getElementById('tanggalInformasiDKM').value =
-  new Date().toLocaleDateString('en-CA');
-document.getElementById('tanggalTransaksi').value =
-  new Date().toLocaleDateString('en-CA');
-      document.getElementById('pinDKM').value = '';
+      document.getElementById('tanggalInformasiDKM').value =
+        new Date().toLocaleDateString('en-CA');
+
+      document.getElementById('tanggalTransaksi').value =
+        new Date().toLocaleDateString('en-CA');
+
+      document.getElementById('usernameDKM').value = '';
+      document.getElementById('passwordDKM').value = '';
 
     } catch (error) {
       status.textContent = 'Login gagal: ' + error.message;
     }
   });
+
 
 document.getElementById('formSimpanTransaksi')
   .addEventListener('submit', async function(e) {
