@@ -49,7 +49,7 @@ export default async function handler(req, res) {
          'getAnggotaDKM',
         'tambahAnggotaDKM',
         'editAnggotaDKM',
-        'hapusAnggotaDKM'
+        'hapusAnggotaDKM',
         'tambahInformasiDKM',
         'editInformasiDKM',
         'hapusInformasiDKM'
