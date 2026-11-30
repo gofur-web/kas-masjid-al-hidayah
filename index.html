@@ -1075,6 +1075,61 @@ function escapeHTML(teks) {
   }
 }
  
+async function muatAnggotaDKM() {
+  const daftar = document.getElementById('daftarAnggotaDKM');
+  const token = localStorage.getItem('tokenDKM');
+
+  if (!token) {
+    daftar.innerHTML = '<p>Silakan login DKM terlebih dahulu.</p>';
+    return;
+  }
+
+  daftar.innerHTML = '<p>Memuat data anggota...</p>';
+
+  try {
+    const response = await fetch('/api/proxy', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        action: 'getAnggotaDKM',
+        token: token
+      })
+    });
+
+    const hasil = await response.json();
+
+    if (!hasil.success) {
+      throw new Error(hasil.message || 'Gagal memuat anggota DKM.');
+    }
+
+    if (!hasil.anggota || hasil.anggota.length === 0) {
+      daftar.innerHTML = '<p>Belum ada data anggota DKM.</p>';
+      return;
+    }
+
+    daftar.innerHTML = hasil.anggota.map(item => `
+      <div style="background:#f5f8f6;padding:16px;
+        border-radius:10px;margin-bottom:12px;">
+
+        <h3>${escapeHTML(item.nama)}</h3>
+
+        <p>Jabatan: ${escapeHTML(item.jabatan)}</p>
+        <p>No. WhatsApp: ${escapeHTML(item.noWa)}</p>
+        <p>Status: ${escapeHTML(item.status)}</p>
+        <p>Hak Akses: ${escapeHTML(item.hakAkses)}</p>
+
+      </div>
+    `).join('');
+
+  } catch (error) {
+    daftar.innerHTML =
+      '<p style="color:red;">Gagal memuat anggota: ' +
+      escapeHTML(error.message) + '</p>';
+  }
+}
+
 document.getElementById('formInformasiDKM').addEventListener('submit', async (e) => {
   e.preventDefault();
 
