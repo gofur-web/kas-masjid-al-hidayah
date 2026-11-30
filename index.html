@@ -1719,9 +1719,24 @@ async function muatLaporanTahunan() {
   }
 }
 
+  
   document.getElementById('btnBatalEdit')
   .addEventListener('click', function() {
     document.getElementById('formEditTransaksi').style.display = 'none';
+  });
+
+function escapeHTML(teks) {
+  return String(teks == null ? '' : teks).replace(/[&<>"']/g, function(karakter) {
+    return {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    }[karakter];
+  });
+}
+
   });
 </script>
 </body>
