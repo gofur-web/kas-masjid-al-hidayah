@@ -232,7 +232,54 @@
   <p style="color:#718078;">
     Daftar pengurus dan anggota Dewan Kemakmuran Masjid Al-Hidayah.
   </p>
+<form id="formAnggotaDKM"
+  style="background:#f5f8f6;padding:16px;border-radius:10px;margin-top:20px;">
 
+  <h3>➕ Tambah Anggota DKM</h3>
+
+  <input type="hidden" id="editIdAnggotaDKM">
+
+  <label>Nama Anggota</label>
+  <input type="text" id="namaAnggotaDKM"
+    placeholder="Masukkan nama anggota"
+    required
+    style="width:100%;padding:10px;margin:6px 0 12px;">
+
+  <label>Jabatan</label>
+  <input type="text" id="jabatanAnggotaDKM"
+    placeholder="Contoh: Ketua, Sekretaris, Bendahara"
+    required
+    style="width:100%;padding:10px;margin:6px 0 12px;">
+
+  <label>No. WhatsApp</label>
+  <input type="text" id="waAnggotaDKM"
+    placeholder="Contoh: 0812xxxx"
+    style="width:100%;padding:10px;margin:6px 0 12px;">
+
+  <label>Status</label>
+  <select id="statusAnggotaDKM"
+    style="width:100%;padding:10px;margin:6px 0 12px;">
+    <option value="Aktif">Aktif</option>
+    <option value="Nonaktif">Nonaktif</option>
+  </select>
+
+  <label>Hak Akses</label>
+  <select id="hakAksesAnggotaDKM"
+    style="width:100%;padding:10px;margin:6px 0 12px;">
+    <option value="Admin">Admin</option>
+    <option value="Bendahara">Bendahara</option>
+    <option value="Petugas">Petugas</option>
+    <option value="Viewer">Viewer</option>
+  </select>
+
+  <button type="submit"
+    style="width:100%;padding:12px;background:#126b45;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Simpan Anggota
+  </button>
+
+  <p id="statusFormAnggotaDKM"></p>
+
+</form>
   <div id="daftarAnggotaDKM" style="margin-top:20px;">
     <p>Data anggota belum dimuat.</p>
   </div>
