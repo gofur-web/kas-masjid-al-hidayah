@@ -966,6 +966,19 @@ const transaksiFilter = transaksi.filter(t => {
       amanPesanRiwayat(error.message) + '</p>';
   }
 }
+  
+function escapeHTML(teks) {
+  return String(teks == null ? '' : teks).replace(/[&<>"']/g, function(karakter) {
+    return {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    }[karakter];
+  });
+}
+
     async function muatInformasiDKM() {
   const daftar = document.getElementById('daftarInformasiDKM');
   const token = localStorage.getItem('tokenDKM');
