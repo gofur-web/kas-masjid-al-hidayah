@@ -1244,6 +1244,64 @@ function escapeHTML(teks) {
 }
  
 
+document.getElementById('formAnggotaDKM')
+  .addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const status = document.getElementById('statusFormAnggotaDKM');
+    const token = localStorage.getItem('tokenDKM');
+
+    if (!token) {
+      status.textContent = 'Silakan login DKM terlebih dahulu.';
+      return;
+    }
+
+    const id = document.getElementById('editIdAnggotaDKM').value;
+
+    const data = {
+      nama: document.getElementById('namaAnggotaDKM').value.trim(),
+      jabatan: document.getElementById('jabatanAnggotaDKM').value.trim(),
+      noWa: document.getElementById('waAnggotaDKM').value.trim(),
+      username: document.getElementById('usernameAnggotaDKM').value.trim(),
+      password: document.getElementById('passwordAnggotaDKM').value,
+      status: document.getElementById('statusAnggotaDKM').value,
+      hakAkses: document.getElementById('hakAksesAnggotaDKM').value
+    };
+
+    status.textContent = 'Menyimpan data anggota...';
+
+    try {
+      const response = await fetch('/api/proxy', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          action: id ? 'editAnggotaDKM' : 'tambahAnggotaDKM',
+          token: token,
+          id: id,
+          data: data
+        })
+      });
+
+      const hasil = await response.json();
+
+      if (!hasil.success) {
+        throw new Error(hasil.message || 'Gagal menyimpan anggota.');
+      }
+
+      status.textContent = hasil.message || 'Anggota berhasil disimpan.';
+
+      document.getElementById('formAnggotaDKM').reset();
+      document.getElementById('editIdAnggotaDKM').value = '';
+
+      await muatAnggotaDKM();
+
+    } catch (error) {
+      status.textContent = 'Gagal menyimpan: ' + error.message;
+    }
+  });
+
 async function muatAnggotaDKM() {
   const daftar = document.getElementById('daftarAnggotaDKM');
   const token = localStorage.getItem('tokenDKM');
