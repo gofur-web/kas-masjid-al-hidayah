@@ -338,6 +338,26 @@
     <p>Data anggota belum dimuat.</p>
   </div>
 
+<div id="panelLogAktivitasDKM" class="section"
+     style="max-width:1000px;margin:20px auto;display:none;">
+
+  <h2>📋 Riwayat Aktivitas DKM</h2>
+
+  <p style="color:#718078;">
+    Catatan aktivitas anggota dalam pengelolaan Kas Masjid Al-Hidayah.
+  </p>
+
+  <button type="button"
+    onclick="muatLogAktivitasDKM()"
+    style="padding:10px 16px;background:#1769aa;color:white;border:0;border-radius:7px;">
+    🔄 Muat Ulang
+  </button>
+
+  <div id="daftarLogAktivitasDKM" style="margin-top:18px;">
+    <p>Riwayat aktivitas belum dimuat.</p>
+  </div>
+
+
 </div>
 
 </div>
@@ -906,6 +926,16 @@ document.getElementById('formLoginDKM')
       document.getElementById('riwayatDKM').style.display = 'block';
       document.getElementById('panelInformasiDKM').style.display = 'block';
       document.getElementById('panelAnggotaDKM').style.display = 'block';
+      const panelLog = document.getElementById('panelLogAktivitasDKM');
+if (panelLog) {
+  if (String(data.hakAkses).toLowerCase() === 'admin') {
+    panelLog.style.display = 'block';
+    muatLogAktivitasDKM();
+  } else {
+    panelLog.style.display = 'none';
+  }
+}
+
 
       muatRiwayatDKM();
       muatInformasiDKM();
@@ -940,7 +970,7 @@ document.getElementById('btnLogoutDKM')
     document.getElementById('riwayatDKM').style.display = 'none';
     document.getElementById('panelInformasiDKM').style.display = 'none';
     document.getElementById('panelAnggotaDKM').style.display = 'none';
-
+    document.getElementById('panelLogAktivitasDKM').style.display = 'none';
     document.getElementById('formLoginDKM').style.display = 'block';
 
     document.getElementById('usernameDKM').value = '';
@@ -1310,6 +1340,74 @@ async function muatAnggotaDKM() {
   } catch (error) {
     daftar.innerHTML =
       '<p style="color:red;">Gagal memuat anggota: ' +
+      escapeHTML(error.message) + '</p>';
+  }
+}
+
+async function muatLogAktivitasDKM() {
+  const daftar = document.getElementById('daftarLogAktivitasDKM');
+  const token = localStorage.getItem('tokenDKM');
+
+  if (!token) {
+    daftar.innerHTML = '<p>Silakan login DKM terlebih dahulu.</p>';
+    return;
+  }
+
+  daftar.innerHTML = '<p>Memuat riwayat aktivitas...</p>';
+
+  try {
+    const response = await fetch('/api/proxy', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        action: 'getLogAktivitasDKM',
+        token: token
+      })
+    });
+
+    const hasil = await response.json();
+
+    if (!hasil.success) {
+      throw new Error(hasil.message || 'Gagal memuat riwayat aktivitas.');
+    }
+
+    if (!hasil.aktivitas || hasil.aktivitas.length === 0) {
+      daftar.innerHTML = '<p>Belum ada aktivitas yang tercatat.</p>';
+      return;
+    }
+
+    daftar.innerHTML = hasil.aktivitas.map(item => `
+      <div style="background:#f5f8f6;padding:12px;
+        border:1px solid #e0e8e3;border-radius:8px;margin-bottom:10px;">
+
+        <strong>${escapeHTML(item.nama || '-')}</strong>
+        <span style="color:#64748b;font-size:12px;">
+          (${escapeHTML(item.username || '-')})
+        </span>
+
+        <p style="margin:6px 0;">
+          ${escapeHTML(item.aktivitas || '-')}
+        </p>
+
+        <p style="margin:4px 0;font-size:13px;">
+          Modul: ${escapeHTML(item.modul || '-')}
+        </p>
+
+        <p style="margin:4px 0;font-size:13px;">
+          ${escapeHTML(item.keterangan || '-')}
+        </p>
+
+        <small style="color:#718078;">
+          ${escapeHTML(String(item.tanggalWaktu || '-'))}
+        </small>
+      </div>
+    `).join('');
+
+  } catch (error) {
+    daftar.innerHTML =
+      '<p style="color:red;">Gagal memuat aktivitas: ' +
       escapeHTML(error.message) + '</p>';
   }
 }
