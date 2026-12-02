@@ -195,6 +195,13 @@
 
 <div id="areaLogoutDKM"
   style="display:none;text-align:right;max-width:1000px;margin:15px auto;">
+ 
+<button
+  type="button"
+  id="btnBukaGantiPassword"
+  style="background:#1769aa;color:white;padding:10px 20px;border:0;border-radius:8px;cursor:pointer;margin-right:8px;">
+  🔑 Ganti Password
+</button>
 
   <button
     type="button"
@@ -204,7 +211,43 @@
   </button>
 
 </div>
+<!-- PANEL GANTI PASSWORD -->
+<div id="panelGantiPasswordDKM" class="section"
+     style="max-width:500px;margin:20px auto;display:none;">
 
+  <h2>🔑 Ganti Password</h2>
+
+  <form id="formGantiPasswordDKM">
+
+    <label>Password Lama</label>
+    <input type="password" id="passwordLamaDKM"
+      required autocomplete="current-password"
+      style="width:100%;padding:12px;margin:8px 0 15px;">
+
+    <label>Password Baru (minimal 8 karakter)</label>
+    <input type="password" id="passwordBaruDKM"
+      minlength="8" required autocomplete="new-password"
+      style="width:100%;padding:12px;margin:8px 0 15px;">
+
+    <label>Konfirmasi Password Baru</label>
+    <input type="password" id="konfirmasiPasswordDKM"
+      minlength="8" required autocomplete="new-password"
+      style="width:100%;padding:12px;margin:8px 0 15px;">
+
+    <button type="submit"
+      style="background:#1769aa;color:white;padding:12px 20px;border:0;border-radius:8px;cursor:pointer;">
+      Simpan Password Baru
+    </button>
+
+    <button type="button" id="btnBatalGantiPassword"
+      style="background:#777;color:white;padding:12px 20px;border:0;border-radius:8px;cursor:pointer;">
+      Batal
+    </button>
+
+    <p id="statusGantiPasswordDKM"></p>
+
+  </form>
+</div>
 <div id="formTransaksiDKM" class="section"
      style="max-width:650px;margin:20px auto;display:none;">
 </div>
@@ -1024,7 +1067,85 @@ document.getElementById('btnLogoutDKM')
     window.scrollTo(0, 0);
   });
 
+// BUKA PANEL GANTI PASSWORD
+document.getElementById('btnBukaGantiPassword')
+  .addEventListener('click', function() {
 
+    document.getElementById('panelGantiPasswordDKM').style.display = 'block';
+
+    document.getElementById('statusGantiPasswordDKM').textContent = '';
+
+    document.getElementById('panelGantiPasswordDKM')
+      .scrollIntoView({ behavior: 'smooth' });
+  });
+
+
+// BATAL GANTI PASSWORD
+document.getElementById('btnBatalGantiPassword')
+  .addEventListener('click', function() {
+
+    document.getElementById('formGantiPasswordDKM').reset();
+
+    document.getElementById('panelGantiPasswordDKM').style.display = 'none';
+  });
+
+
+// PROSES GANTI PASSWORD
+document.getElementById('formGantiPasswordDKM')
+  .addEventListener('submit', async function(e) {
+
+    e.preventDefault();
+
+    const token = localStorage.getItem('tokenDKM');
+    const passwordLama = document.getElementById('passwordLamaDKM').value;
+    const passwordBaru = document.getElementById('passwordBaruDKM').value;
+    const konfirmasi = document.getElementById('konfirmasiPasswordDKM').value;
+    const status = document.getElementById('statusGantiPasswordDKM');
+
+    if (!token) {
+      status.textContent = 'Sesi login tidak ditemukan. Silakan login kembali.';
+      return;
+    }
+
+    if (passwordBaru.length < 8) {
+      status.textContent = 'Password baru minimal 8 karakter.';
+      return;
+    }
+
+    if (passwordBaru !== konfirmasi) {
+      status.textContent = 'Konfirmasi password baru tidak sama.';
+      return;
+    }
+
+    status.textContent = 'Sedang mengganti password...';
+
+    try {
+      const response = await fetch('/api/proxy', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          action: 'gantiPasswordDKM',
+          token: token,
+          passwordLama: passwordLama,
+          passwordBaru: passwordBaru
+        })
+      });
+
+      const hasil = await response.json();
+
+      if (!hasil.success) {
+        throw new Error(hasil.message || hasil.error || 'Gagal mengganti password.');
+      }
+
+      status.textContent = 'Password berhasil diganti. Silakan gunakan password baru saat login berikutnya.';
+      document.getElementById('formGantiPasswordDKM').reset();
+
+    } catch (error) {
+      status.textContent = 'Gagal: ' + error.message;
+    }
+  });
 document.getElementById('formSimpanTransaksi')
   .addEventListener('submit', async function(e) {
     e.preventDefault();
