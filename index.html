@@ -2230,6 +2230,90 @@ function escapeHTML(teks) {
     }[karakter];
   });
   }
+  
+async function hapusTransaksiDKM(id) {
+  const token = localStorage.getItem('tokenDKM');
+
+  try {
+    const response = await fetch('/api/proxy', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        action: 'hapusTransaksi',
+        token: token,
+        id: id
+      })
+    });
+
+    const hasil = await response.json();
+
+    if (!hasil.success) {
+      throw new Error(
+        hasil.message || hasil.error || 'Gagal menghapus transaksi.'
+      );
+    }
+
+    alert('Transaksi berhasil dihapus.');
+    await muatRiwayatDKM();
+
+  } catch (error) {
+    alert('Gagal menghapus transaksi: ' + error.message);
+  }
+}
+
+document.addEventListener('click', function(e) {
+
+  // TOMBOL EDIT
+  const tombolEdit = e.target.closest('.btnEditTransaksi');
+
+  if (tombolEdit) {
+    const id = tombolEdit.dataset.id;
+
+    const transaksi = dataRiwayatDKM.find(
+      item => String(item.id) === String(id)
+    );
+
+    if (!transaksi) {
+      alert('Data transaksi tidak ditemukan.');
+      return;
+    }
+
+    document.getElementById('editIdTransaksi').value = transaksi.id;
+    document.getElementById('editTanggal').value = transaksi.tanggal || '';
+    document.getElementById('editJenis').value = transaksi.jenis || '';
+    document.getElementById('editKategori').value = transaksi.kategori || '';
+    document.getElementById('editUraian').value = transaksi.uraian || '';
+    document.getElementById('editJumlah').value = transaksi.jumlah || '';
+    document.getElementById('editSumber').value = transaksi.sumber || '';
+    document.getElementById('editPublikasi').value = transaksi.statusPublikasi || '';
+
+    document.getElementById('formEditTransaksi').style.display = 'block';
+
+    document.getElementById('formEditTransaksi').scrollIntoView({
+      behavior: 'smooth'
+    });
+  }
+
+  // TOMBOL BATAL
+  if (e.target.closest('#btnBatalEdit')) {
+    document.getElementById('formEditTransaksi').style.display = 'none';
+  }
+
+  // TOMBOL HAPUS
+  const tombolHapus = e.target.closest('.btnHapusTransaksi');
+
+  if (tombolHapus) {
+    const id = tombolHapus.dataset.id;
+
+    if (confirm('Yakin ingin menghapus transaksi ini?')) {
+      hapusTransaksiDKM(id);
+    }
+  }
+
+});
+
 </script>
 </body>
 </html>
