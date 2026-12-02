@@ -96,6 +96,36 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
+  
+<!-- SPLASH SCREEN MASJID AL-HIDAYAH -->
+<style>
+  #splashMasjid {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.7s ease;
+  }
+
+  #splashMasjid img {
+    width: 75%;
+    max-width: 420px;
+    max-height: 75vh;
+    object-fit: contain;
+  }
+</style>
+
+<div id="splashMasjid">
+  <img
+    src="/logo-masjid-al-hidayah.jpg"
+    alt="Logo Masjid Al-Hidayah"
+  >
+</div>
+
   <header>
     <h1>🕌 Masjid Al-Hidayah</h1>
     <p>Sistem Informasi Kas Masjid</p>
@@ -142,6 +172,22 @@
 
   <p id="statusLoginDKM"></p>
 </div>
+
+<script>
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      const splash = document.getElementById('splashMasjid');
+
+      if (splash) {
+        splash.style.opacity = '0';
+
+        setTimeout(function() {
+          splash.remove();
+        }, 700);
+      }
+    }, 2500);
+  });
+</script>
 
 <div id="areaLogoutDKM"
   style="display:none;text-align:right;max-width:1000px;margin:15px auto;">
