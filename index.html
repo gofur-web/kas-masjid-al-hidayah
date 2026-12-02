@@ -2263,6 +2263,52 @@ async function hapusTransaksiDKM(id) {
   }
 }
 
+
+  
+document.getElementById('btnSimpanEdit').addEventListener('click', async function() {
+  const status = document.getElementById('statusEditTransaksi');
+  const token = localStorage.getItem('tokenDKM');
+  const id = document.getElementById('editIdTransaksi').value;
+
+  const data = {
+    tanggal: document.getElementById('editTanggal').value,
+    jenis: document.getElementById('editJenis').value,
+    kategori: document.getElementById('editKategori').value,
+    uraian: document.getElementById('editUraian').value,
+    jumlah: document.getElementById('editJumlah').value,
+    sumber: document.getElementById('editSumber').value,
+    publikasi: document.getElementById('editPublikasi').value
+  };
+
+  status.textContent = 'Menyimpan perubahan...';
+
+  try {
+    const response = await fetch('/api/proxy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'editTransaksi',
+        token: token,
+        id: id,
+        data: data
+      })
+    });
+
+    const hasil = await response.json();
+
+    if (!hasil.success) {
+      throw new Error(hasil.message || hasil.error || 'Gagal menyimpan perubahan.');
+    }
+
+    status.textContent = 'Transaksi berhasil diperbarui.';
+    document.getElementById('formEditTransaksi').style.display = 'none';
+    await muatRiwayatDKM();
+
+  } catch (error) {
+    status.textContent = 'Gagal menyimpan: ' + error.message;
+  }
+});
+
 document.addEventListener('click', function(e) {
 
   // TOMBOL EDIT
