@@ -1,10 +1,12 @@
 
-const CACHE_NAME = 'kas-masjid-al-hidayah-v1';
+const CACHE_NAME = 'kas-masjid-al-hidayah-v2';
 
 const FILES_TO_CACHE = [
   '/',
   '/manifest.webmanifest',
-  '/logo-masjid-al-hidayah.jpg'
+  '/logo-masjid-al-hidayah.jpg',
+  '/icon-192.png',
+  '/icon-512.png'
 ];
 
 self.addEventListener('install', event => {
@@ -49,3 +51,5 @@ self.addEventListener('fetch', event => {
   );
 });
 
+
+   
