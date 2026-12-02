@@ -288,28 +288,20 @@
   id="usernameAnggotaDKM"
   placeholder="Contoh: bendahara01"
   minlength="4"
-  required
   style="width:100%;padding:10px;margin-bottom:12px;"
 >
 
-<label>Password Login (minimal 8 karakter)</label>
+<label>Password Login (kosongkan jika tidak ingin mengubah)</label>
 <input
   type="password"
   id="passwordAnggotaDKM"
-  placeholder="Masukkan password"
+  placeholder="Isi hanya jika ingin mengganti password"
   minlength="8"
+  autocomplete="new-password"
   style="width:100%;padding:10px;margin-bottom:12px;"
 >
 
-<label>PIN Login Anggota (minimal 6 digit)</label>
-<input
-  type="password"
-  id="pinAnggotaDKM"
-  placeholder="Buat PIN pribadi"
-  minlength="6"
-  autocomplete="new-password"
-  style="width:100%;padding:10px;margin:6px 0 12px;"
->
+
   <label>Status</label>
   <select id="statusAnggotaDKM"
     style="width:100%;padding:10px;margin:6px 0 12px;">
@@ -1470,7 +1462,8 @@ async function muatLogAktivitasDKM() {
   }
 }
 
-  async function editAnggotaDKM(id) {
+
+async function editAnggotaDKM(id) {
   const token = localStorage.getItem('tokenDKM');
 
   try {
@@ -1503,12 +1496,14 @@ async function muatLogAktivitasDKM() {
     document.getElementById('editIdAnggotaDKM').value = anggota.id;
     document.getElementById('namaAnggotaDKM').value = anggota.nama;
     document.getElementById('jabatanAnggotaDKM').value = anggota.jabatan;
-    document.getElementById('waAnggotaDKM').value = anggota.noWa;
+    document.getElementById('waAnggotaDKM').value = anggota.noWa || '';
+    document.getElementById('usernameAnggotaDKM').value = anggota.username || '';
+    document.getElementById('passwordAnggotaDKM').value = '';
     document.getElementById('statusAnggotaDKM').value = anggota.status;
     document.getElementById('hakAksesAnggotaDKM').value = anggota.hakAkses;
 
     document.getElementById('statusFormAnggotaDKM').textContent =
-      'Silakan ubah data anggota, lalu klik Simpan Anggota.';
+      'Ubah data yang diperlukan. Username lama tetap digunakan jika tidak diubah. Kosongkan password jika tidak ingin menggantinya.';
 
     document.getElementById('formAnggotaDKM').scrollIntoView({
       behavior: 'smooth'
