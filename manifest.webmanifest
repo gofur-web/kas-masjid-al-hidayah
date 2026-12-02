@@ -11,11 +11,16 @@
   "theme_color": "#104681",
   "icons": [
     {
-      "src": "/logo-masjid-al-hidayah.jpg",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
 }
-
