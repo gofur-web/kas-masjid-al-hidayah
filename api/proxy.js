@@ -52,6 +52,7 @@ export default async function handler(req, res) {
         'tambahAnggotaDKM',
         'editAnggotaDKM',
         'hapusAnggotaDKM',
+        'gantiPasswordDKM',
         'tambahInformasiDKM',
         'editInformasiDKM',
         'hapusInformasiDKM'
