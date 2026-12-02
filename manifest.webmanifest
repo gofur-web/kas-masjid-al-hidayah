@@ -1,1 +1,21 @@
 
+{
+  "name": "Kas Masjid Al-Hidayah",
+  "short_name": "Kas Masjid",
+  "description": "Sistem Informasi Kas Masjid Al-Hidayah",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#104681",
+  "icons": [
+    {
+      "src": "/logo-masjid-al-hidayah.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
+
