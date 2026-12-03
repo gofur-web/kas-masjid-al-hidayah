@@ -1945,9 +1945,8 @@ async function muatLaporanBulanan() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        action: 'getRiwayatDKM',
-        token: token
-      })
+  action: 'getLaporanPublik'
+})
     });
 
     const hasilServer = await response.json();
