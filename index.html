@@ -323,6 +323,92 @@
   <p>Riwayat transaksi belum dimuat.</p>
 </div>
 </div>
+    
+<!-- PANEL KAS PEMBANGUNAN -->
+<div id="panelPembangunan" class="section"
+     style="max-width:1000px;margin:20px auto;display:none;">
+
+  <h2>🏗️ Kas Pembangunan Masjid</h2>
+
+  <p style="color:#718078;">
+    Pengelolaan dana khusus pembangunan Masjid Al-Hidayah.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Saldo Pembangunan</h3>
+      <div class="amount" id="saldoPembangunan">Rp0</div>
+    </div>
+
+    <div class="card">
+      <h3>Total Pemasukan</h3>
+      <div class="amount" id="pemasukanPembangunan">Rp0</div>
+    </div>
+
+    <div class="card">
+      <h3>Total Pengeluaran</h3>
+      <div class="amount" id="pengeluaranPembangunan">Rp0</div>
+    </div>
+  </div>
+
+  <h3>➕ Formulir Transaksi Pembangunan</h3>
+
+  <form id="formTransaksiPembangunan">
+
+    <label>Tanggal</label>
+    <input type="date" id="tanggalPembangunan" required>
+
+    <label>Jenis Transaksi</label>
+    <select id="jenisPembangunan" required>
+      <option value="pemasukan">Pemasukan</option>
+      <option value="pengeluaran">Pengeluaran</option>
+    </select>
+
+    <label>Kategori</label>
+    <input type="text" id="kategoriPembangunan" required>
+
+    <label>Uraian</label>
+    <input type="text" id="uraianPembangunan" required>
+
+    <label>Jumlah (Rp)</label>
+    <input type="number" id="jumlahPembangunan"
+           min="1" required>
+
+    <label>Sumber Dana</label>
+    <input type="text" id="sumberPembangunan">
+
+    <label>Dicatat Oleh</label>
+    <input type="text" id="dicatatOlehPembangunan">
+
+    <label>Status Publikasi</label>
+    <select id="publikasiPembangunan">
+      <option value="internal">Internal DKM</option>
+      <option value="publik">Publik</option>
+    </select>
+
+    <button type="submit">
+      Simpan Transaksi Pembangunan
+    </button>
+
+    <p id="statusSimpanPembangunan"></p>
+
+  </form>
+
+  <hr>
+
+  <h3>📋 Riwayat Transaksi Pembangunan</h3>
+
+  <button type="button" id="btnMuatRiwayatPembangunan">
+    Muat Riwayat Pembangunan
+  </button>
+
+  <div id="daftarRiwayatPembangunan">
+    <p>Riwayat transaksi belum dimuat.</p>
+  </div>
+
+</div>
+<!-- AKHIR PANEL KAS PEMBANGUNAN -->
+
 <!-- DATA ANGGOTA DKM -->
 <div id="panelAnggotaDKM" class="section"
      style="max-width:1000px;margin:20px auto;display:none;">
@@ -995,6 +1081,12 @@ document.getElementById('formLoginDKM')
       document.getElementById('riwayatDKM').style.display = 'block';
       document.getElementById('panelInformasiDKM').style.display = 'block';
       document.getElementById('panelAnggotaDKM').style.display = 'block';
+      document.getElementById('panelPembangunan').style.display = 'block';
+
+document.getElementById('tanggalPembangunan').value =
+  new Date().toLocaleDateString('en-CA');
+
+muatRiwayatPembangunan();
       const panelLog = document.getElementById('panelLogAktivitasDKM');
 if (panelLog) {
   if (String(data.hakAkses).toLowerCase() === 'admin') {
@@ -1040,6 +1132,7 @@ document.getElementById('btnLogoutDKM')
     document.getElementById('riwayatDKM').style.display = 'none';
     document.getElementById('panelInformasiDKM').style.display = 'none';
     document.getElementById('panelAnggotaDKM').style.display = 'none';
+    document.getElementById('panelPembangunan').style.display = 'none';
     document.getElementById('panelLogAktivitasDKM').style.display = 'none';
     document.getElementById('formLoginDKM').style.display = 'block';
 
@@ -1298,7 +1391,174 @@ const transaksiFilter = transaksi.filter(t => {
       amanPesanRiwayat(error.message) + '</p>';
   }
 }
-  
+// SIMPAN TRANSAKSI KAS PEMBANGUNAN
+document.getElementById('formTransaksiPembangunan')
+  .addEventListener('submit', async function(e) {
+
+    e.preventDefault();
+
+    const status = document.getElementById('statusSimpanPembangunan');
+    const token = localStorage.getItem('tokenDKM');
+
+    if (!token) {
+      status.textContent = 'Silakan login DKM terlebih dahulu.';
+      return;
+    }
+
+    const dataTransaksi = {
+      tanggal: document.getElementById('tanggalPembangunan').value,
+      jenis: document.getElementById('jenisPembangunan').value,
+      kategori: document.getElementById('kategoriPembangunan').value,
+      uraian: document.getElementById('uraianPembangunan').value,
+      jumlah: document.getElementById('jumlahPembangunan').value,
+      sumber: document.getElementById('sumberPembangunan').value,
+      dicatatOleh: document.getElementById('dicatatOlehPembangunan').value,
+      statusPublikasi: document.getElementById('publikasiPembangunan').value
+    };
+
+    status.textContent = 'Menyimpan transaksi pembangunan...';
+
+    try {
+      const response = await fetch('/api/proxy', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          action: 'simpanTransaksiPembangunan',
+          token: token,
+          data: dataTransaksi
+        })
+      });
+
+      const hasil = await response.json();
+
+      if (!hasil.success) {
+        throw new Error(hasil.error || 'Gagal menyimpan transaksi.');
+      }
+
+      status.textContent =
+        'Transaksi pembangunan berhasil disimpan. Nomor: ' + hasil.nomor;
+
+      document.getElementById('formTransaksiPembangunan').reset();
+
+      document.getElementById('tanggalPembangunan').value =
+        new Date().toLocaleDateString('en-CA');
+
+      muatRiwayatPembangunan();
+
+    } catch (error) {
+      status.textContent = 'Gagal: ' + error.message;
+    }
+  }); 
+  // MEMUAT RIWAYAT KAS PEMBANGUNAN
+async function muatRiwayatPembangunan() {
+
+  const token = localStorage.getItem('tokenDKM');
+  const daftar = document.getElementById('daftarRiwayatPembangunan');
+
+  if (!token) {
+    daftar.innerHTML = '<p>Silakan login DKM terlebih dahulu.</p>';
+    return;
+  }
+
+  daftar.innerHTML = '<p>Memuat riwayat pembangunan...</p>';
+
+  try {
+    const response = await fetch('/api/proxy', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        action: 'getRiwayatPembangunan',
+        token: token
+      })
+    });
+
+    const hasil = await response.json();
+
+    if (!hasil.success) {
+      throw new Error(hasil.error || 'Gagal memuat riwayat pembangunan.');
+    }
+
+    const transaksi = hasil.transaksi || [];
+
+    if (transaksi.length === 0) {
+      daftar.innerHTML = '<p>Belum ada transaksi pembangunan.</p>';
+      return;
+    }
+
+    let pemasukan = 0;
+    let pengeluaran = 0;
+
+    transaksi.forEach(t => {
+      if (String(t.jenis).toLowerCase() === 'pemasukan') {
+        pemasukan += Number(t.jumlah) || 0;
+      } else if (String(t.jenis).toLowerCase() === 'pengeluaran') {
+        pengeluaran += Number(t.jumlah) || 0;
+      }
+    });
+
+    document.getElementById('pemasukanPembangunan').textContent =
+      formatRupiah(pemasukan);
+
+    document.getElementById('pengeluaranPembangunan').textContent =
+      formatRupiah(pengeluaran);
+
+    document.getElementById('saldoPembangunan').textContent =
+      formatRupiah(pemasukan - pengeluaran);
+
+    const aman = nilai => String(nilai ?? '').replace(/[&<>"']/g, karakter => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[karakter]);
+
+    daftar.innerHTML = `
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr style="background:#e8f3ed;">
+              <th style="padding:10px;">Tanggal</th>
+              <th style="padding:10px;">Nomor</th>
+              <th style="padding:10px;">Jenis</th>
+              <th style="padding:10px;">Kategori</th>
+              <th style="padding:10px;">Uraian</th>
+              <th style="padding:10px;text-align:right;">Jumlah</th>
+              <th style="padding:10px;">Publikasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${transaksi.map(t => `
+              <tr style="border-bottom:1px solid #ddd;">
+                <td style="padding:10px;">${aman(t.tanggal)}</td>
+                <td style="padding:10px;">${aman(t.nomor)}</td>
+                <td style="padding:10px;">${aman(t.jenis)}</td>
+                <td style="padding:10px;">${aman(t.kategori)}</td>
+                <td style="padding:10px;">${aman(t.uraian)}</td>
+                <td style="padding:10px;text-align:right;">
+                  ${formatRupiah(Number(t.jumlah) || 0)}
+                </td>
+                <td style="padding:10px;">${aman(t.statusPublikasi)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+  } catch (error) {
+    daftar.innerHTML =
+      '<p style="color:red;">Gagal: ' + error.message + '</p>';
+  }
+}
+
+// TOMBOL MUAT RIWAYAT PEMBANGUNAN
+document.getElementById('btnMuatRiwayatPembangunan')
+  .addEventListener('click', muatRiwayatPembangunan);
 function escapeHTML(teks) {
   return String(teks == null ? '' : teks).replace(/[&<>"']/g, function(karakter) {
     return {
