@@ -1478,6 +1478,7 @@ document.getElementById('formAnggotaDKM')
     }
   });
 
+
 async function muatAnggotaDKM() {
   const daftar = document.getElementById('daftarAnggotaDKM');
   const token = localStorage.getItem('tokenDKM');
@@ -1514,60 +1515,113 @@ async function muatAnggotaDKM() {
 
     daftar.innerHTML = `
       <div style="
-        display:grid;
-        grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-        gap:10px;
+        display:flex;
+        flex-direction:column;
+        gap:0;
       ">
-        ${hasil.anggota.map(item => `
-          <div style="
-            background:#f5f8f6;
-            padding:12px;
-            border-radius:9px;
-            border:1px solid #e0e8e3;
-          ">
+        ${hasil.anggota.map(item => {
+          const nama = String(item.nama || '-');
+          const inisial = nama.trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(kata => kata.charAt(0))
+            .join('')
+            .toUpperCase();
 
-            <h3 style="margin:0 0 7px;font-size:16px;">
-              ${escapeHTML(item.nama)}
-            </h3>
-
-            <p style="margin:3px 0;font-size:13px;">
-              ${escapeHTML(item.jabatan)}
-            </p>
-
-            <p style="margin:3px 0;font-size:12px;color:#666;">
-              WA: ${escapeHTML(item.noWa || '-')}
-            </p>
-
-            <p style="margin:3px 0;font-size:12px;">
-              Status: ${escapeHTML(item.status)}
-            </p>
-
-            <p style="margin:3px 0;font-size:12px;">
-              Akses: ${escapeHTML(item.hakAkses)}
-            </p>
-
+          return `
             <div style="
               display:flex;
-              gap:6px;
-              margin-top:9px;
+              align-items:center;
+              gap:12px;
+              padding:13px 8px;
+              border-bottom:1px solid #e5e7eb;
             ">
-              <button type="button"
-                onclick="editAnggotaDKM('${escapeHTML(item.id)}')"
-                style="padding:6px 12px;background:#1769aa;
-                color:white;border:0;border-radius:5px;">
-                Edit
-              </button>
 
-              <button type="button"
-                onclick="hapusAnggotaDKM('${escapeHTML(item.id)}')"
-                style="padding:6px 12px;background:#c62828;
-                color:white;border:0;border-radius:5px;">
-                Hapus
-              </button>
+              <div style="
+                width:44px;
+                height:44px;
+                min-width:44px;
+                border-radius:50%;
+                background:linear-gradient(135deg,#6046d9,#8057ed);
+                color:white;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-weight:bold;
+                font-size:15px;
+              ">
+                ${escapeHTML(inisial)}
+              </div>
+
+              <div style="
+                flex:1;
+                min-width:0;
+              ">
+                <div style="
+                  font-size:15px;
+                  font-weight:bold;
+                  color:#5141bd;
+                  overflow-wrap:anywhere;
+                ">
+                  ${escapeHTML(nama)}
+                </div>
+
+                <div style="
+                  font-size:12px;
+                  color:#666;
+                  margin-top:3px;
+                ">
+                  ${escapeHTML(item.jabatan || '-')}
+                  · ${escapeHTML(item.status || '-')}
+                </div>
+
+                <div style="
+                  font-size:11px;
+                  color:#888;
+                  margin-top:3px;
+                  overflow-wrap:anywhere;
+                ">
+                  WA: ${escapeHTML(item.noWa || '-')}
+                  · Akses: ${escapeHTML(item.hakAkses || '-')}
+                </div>
+              </div>
+
+              <div style="
+                display:flex;
+                flex-direction:column;
+                gap:5px;
+                flex-shrink:0;
+              ">
+                <button type="button"
+                  onclick="editAnggotaDKM('${escapeHTML(item.id)}')"
+                  style="
+                    padding:5px 9px;
+                    background:#1769aa;
+                    color:white;
+                    border:0;
+                    border-radius:5px;
+                    font-size:11px;
+                  ">
+                  Edit
+                </button>
+
+                <button type="button"
+                  onclick="hapusAnggotaDKM('${escapeHTML(item.id)}')"
+                  style="
+                    padding:5px 9px;
+                    background:#c62828;
+                    color:white;
+                    border:0;
+                    border-radius:5px;
+                    font-size:11px;
+                  ">
+                  Hapus
+                </button>
+              </div>
+
             </div>
-
-          </div>
-        `).join('')}
+          `;
+        }).join('')}
       </div>
     `;
 
