@@ -1866,8 +1866,11 @@ async function muatLaporanBulanan() {
     const response = await fetch('/api/proxy', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-     body: JSON.stringify({
-  action: 'getLaporanPublik'
+    body: JSON.stringify({
+  action: localStorage.getItem('tokenDKM')
+    ? 'getRiwayatDKM'
+    : 'getLaporanPublik',
+  token: localStorage.getItem('tokenDKM')
 })
     });
 
@@ -2241,7 +2244,10 @@ async function muatLaporanTahunan() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-  action: 'getLaporanPublik'
+  action: localStorage.getItem('tokenDKM')
+    ? 'getRiwayatDKM'
+    : 'getLaporanPublik',
+  token: localStorage.getItem('tokenDKM')
 })
     });
 
