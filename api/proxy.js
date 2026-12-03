@@ -56,7 +56,12 @@ export default async function handler(req, res) {
         'gantiPasswordDKM',
         'tambahInformasiDKM',
         'editInformasiDKM',
-        'hapusInformasiDKM'
+        'hapusInformasiDKM',
+        'getRiwayatPembangunan',
+       'simpanTransaksiPembangunan',
+       'editTransaksiPembangunan',
+       'hapusTransaksiPembangunan',
+
         
       ].includes(body.action)) {
         return res.status(400).json({
