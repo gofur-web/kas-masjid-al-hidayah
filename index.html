@@ -1858,12 +1858,7 @@ async function muatLaporanBulanan() {
     return;
   }
 
-  const token = localStorage.getItem('tokenDKM');
-
-  if (!token) {
-    hasil.innerHTML = '<p style="color:red;">Silakan login DKM terlebih dahulu.</p>';
-    return;
-  }
+ // Laporan publik tidak memerlukan login DKM
 
   hasil.innerHTML = '<p>Memuat data laporan...</p>';
 
@@ -1871,10 +1866,9 @@ async function muatLaporanBulanan() {
     const response = await fetch('/api/proxy', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        action: 'getRiwayatDKM',
-        token: token
-      })
+     body: JSON.stringify({
+  action: 'getLaporanPublik'
+})
     });
 
     const hasilServer = await response.json();
@@ -2239,18 +2233,14 @@ function cetakLaporanTahunan() {
 async function muatLaporanTahunan() {
   const tahun = document.getElementById('tahunLaporan').value;
   const hasil = document.getElementById('hasilLaporanTahunan');
-  const token = localStorage.getItem('tokenDKM');
+  
 
   if (!tahun) {
     hasil.innerHTML = '<p style="color:red;">Silakan pilih tahun.</p>';
     return;
   }
 
-  if (!token) {
-    hasil.innerHTML = '<p style="color:red;">Silakan login DKM terlebih dahulu.</p>';
-    return;
-  }
-
+ 
   hasil.innerHTML = '<p>Memuat laporan tahunan...</p>';
 
   try {
@@ -2258,9 +2248,8 @@ async function muatLaporanTahunan() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        action: 'getRiwayatDKM',
-        token: token
-      })
+  action: 'getLaporanPublik'
+})
     });
 
     const data = await response.json();
