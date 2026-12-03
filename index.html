@@ -1937,13 +1937,7 @@ async function muatLaporanBulanan() {
     return;
   }
 
-  const token = localStorage.getItem('tokenDKM');
-
-  if (!token) {
-    hasil.innerHTML = '<p style="color:red;">Silakan login DKM terlebih dahulu.</p>';
-    return;
-  }
-
+  
   hasil.innerHTML = '<p>Memuat laporan...</p>';
 
   try {
