@@ -1849,98 +1849,17 @@ if (inputBulanLaporan) {
 // LAPORAN KEUANGAN BULANAN
 // ==================================
 
+
 async function muatLaporanBulanan() {
   const bulan = document.getElementById('bulanLaporan').value;
   const hasil = document.getElementById('hasilLaporanBulanan');
+  const token = localStorage.getItem('tokenDKM');
 
   if (!bulan) {
     hasil.innerHTML = '<p style="color:red;">Silakan pilih bulan terlebih dahulu.</p>';
     return;
   }
 
- // Laporan publik tidak memerlukan login DKM
-
-  hasil.innerHTML = '<p>Memuat data laporan...</p>';
-
-  try {
-    const response = await fetch('/api/proxy', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-  action: localStorage.getItem('tokenDKM')
-    ? 'getRiwayatDKM'
-    : 'getLaporanPublik',
-  token: localStorage.getItem('tokenDKM')
-})
-    });
-
-    const hasilServer = await response.json();
-
-    if (!hasilServer.success) {
-      throw new Error(hasilServer.message || 'Gagal mengambil data.');
-    }
-
-    const transaksi = hasilServer.transaksi || [];
-
-    const dataBulan = transaksi.filter(t =>
-      String(t.tanggal || '').substring(0, 7) === bulan
-    );
-
-    const pemasukan = dataBulan
-      .filter(t => String(t.jenis).toLowerCase() === 'pemasukan')
-      .reduce((total, t) => total + (Number(t.jumlah) || 0), 0);
-
-    const pengeluaran = dataBulan
-      .filter(t => String(t.jenis).toLowerCase() === 'pengeluaran')
-      .reduce((total, t) => total + (Number(t.jumlah) || 0), 0);
-
-    const saldo = pemasukan - pengeluaran;
-
-    hasil.innerHTML = `
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
-
-        <div style="background:#e8f5ed;padding:16px;border-radius:10px;">
-          <p>Total Pemasukan</p>
-          <h3 style="color:#16834b;">${formatRupiah(pemasukan)}</h3>
-        </div>
-
-        <div style="background:#fdecec;padding:16px;border-radius:10px;">
-          <p>Total Pengeluaran</p>
-          <h3 style="color:#dc3545;">${formatRupiah(pengeluaran)}</h3>
-        </div>
-
-        <div style="background:#edf2fa;padding:16px;border-radius:10px;">
-          <p>Selisih Bulan Ini</p>
-          <h3>${formatRupiah(saldo)}</h3>
-        </div>
-
-      </div>
-
-      <p style="margin-top:15px;">
-        Jumlah transaksi: <strong>${dataBulan.length}</strong>
-      </p>
-
-      ${dataBulan.length === 0
-        ? '<p>Belum ada transaksi pada bulan ini.</p>'
-        : ''}
-    `;
-
-  } catch (error) {
-    hasil.innerHTML = '<p style="color:red;">Gagal memuat laporan: ' +
-      error.message + '</p>';
-  }
-}
-  
-async function muatLaporanBulanan() {
-  const bulan = document.getElementById('bulanLaporan').value;
-  const hasil = document.getElementById('hasilLaporanBulanan');
-
-  if (!bulan) {
-    hasil.innerHTML = '<p style="color:red;">Silakan pilih bulan terlebih dahulu.</p>';
-    return;
-  }
-
-  
   hasil.innerHTML = '<p>Memuat laporan...</p>';
 
   try {
@@ -1948,14 +1867,15 @@ async function muatLaporanBulanan() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-  action: 'getLaporanPublik'
-})
+        action: token ? 'getRiwayatDKM' : 'getLaporanPublik',
+        token: token
+      })
     });
 
     const hasilServer = await response.json();
 
     if (!hasilServer.success) {
-      throw new Error(hasilServer.message || 'Gagal mengambil data.');
+      throw new Error(hasilServer.message || hasilServer.error || 'Gagal mengambil data.');
     }
 
     const transaksi = hasilServer.transaksi || [];
@@ -2072,10 +1992,12 @@ async function muatLaporanBulanan() {
     `;
 
   } catch (error) {
-    hasil.innerHTML = '<p style="color:red;">Gagal memuat laporan: ' +
+    hasil.innerHTML =
+      '<p style="color:red;">Gagal memuat laporan: ' +
       error.message + '</p>';
   }
 }
+
 function cetakLaporanBulanan() {
   const isi = document.getElementById('isiCetakLaporan');
 
