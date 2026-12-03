@@ -198,7 +198,7 @@
           splash.remove();
         }, 700);
       }
-    }, 4000);
+    }, 3000);
   });
 </script>
 
@@ -1013,6 +1013,8 @@ document.getElementById('formLoginDKM')
       }
 
       localStorage.setItem('tokenDKM', data.token);
+      
+      document.getElementById('formLoginDKM').style.display = 'none';
       document.getElementById('areaLogoutDKM').style.display = 'block';
       status.textContent = 'Login DKM berhasil!';
 
