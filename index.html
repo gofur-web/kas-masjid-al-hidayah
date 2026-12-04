@@ -572,7 +572,70 @@
   <p id="statusSimpanPembangunan"></p>
 
 </form>
+  <p id="statusSimpanPembangunan"></p>
 
+</form>
+
+<!-- FORM EDIT TRANSAKSI PEMBANGUNAN -->
+<div id="formEditPembangunan"
+     style="display:none;background:#f5f8f6;padding:20px;
+     border-radius:12px;margin:20px 0;">
+
+  <h3>✏️ Edit Transaksi Pembangunan</h3>
+
+  <input type="hidden" id="editIdPembangunan">
+
+  <label>Tanggal Transaksi</label>
+  <input type="date" id="editTanggalPembangunan"
+         style="width:100%;padding:10px;margin:6px 0 12px;">
+
+  <label>Jenis Transaksi</label>
+  <select id="editJenisPembangunan"
+          style="width:100%;padding:10px;margin:6px 0 12px;">
+    <option value="pemasukan">Pemasukan</option>
+    <option value="pengeluaran">Pengeluaran</option>
+  </select>
+
+  <label>Kategori</label>
+  <input type="text" id="editKategoriPembangunan"
+         style="width:100%;padding:10px;margin:6px 0 12px;">
+
+  <label>Uraian Transaksi</label>
+  <input type="text" id="editUraianPembangunan"
+         style="width:100%;padding:10px;margin:6px 0 12px;">
+
+  <label>Jumlah (Rp)</label>
+  <input type="number" id="editJumlahPembangunan" min="1"
+         style="width:100%;padding:10px;margin:6px 0 12px;">
+
+  <label>Sumber Dana</label>
+  <input type="text" id="editSumberPembangunan"
+         style="width:100%;padding:10px;margin:6px 0 12px;">
+
+  <label>Dicatat Oleh</label>
+  <input type="text" id="editDicatatOlehPembangunan"
+         style="width:100%;padding:10px;margin:6px 0 12px;">
+
+  <label>Status Publikasi</label>
+  <select id="editPublikasiPembangunan"
+          style="width:100%;padding:10px;margin:6px 0 12px;">
+    <option value="internal">Internal DKM</option>
+    <option value="publik">Publik</option>
+  </select>
+
+  <button type="button" id="btnSimpanEditPembangunan">
+    Simpan Perubahan
+  </button>
+
+  <button type="button" id="btnBatalEditPembangunan">
+    Batal
+  </button>
+
+  <p id="statusEditPembangunan"></p>
+</div>
+<!-- AKHIR FORM EDIT PEMBANGUNAN -->
+
+  <hr>
  
   <hr>
 
@@ -1584,6 +1647,7 @@ document.getElementById('formTransaksiPembangunan')
     }
   }); 
   // MEMUAT RIWAYAT KAS PEMBANGUNAN
+  let dataRiwayatPembangunan = [];
 async function muatRiwayatPembangunan() {
 
   const token = localStorage.getItem('tokenDKM');
@@ -1615,6 +1679,7 @@ async function muatRiwayatPembangunan() {
     }
 
     const transaksi = hasil.transaksi || [];
+    dataRiwayatPembangunan = transaksi;
 
     if (transaksi.length === 0) {
       daftar.innerHTML = '<p>Belum ada transaksi pembangunan.</p>';
@@ -1674,7 +1739,25 @@ async function muatRiwayatPembangunan() {
                 <td style="padding:10px;text-align:right;">
                   ${formatRupiah(Number(t.jumlah) || 0)}
                 </td>
-                <td style="padding:10px;">${aman(t.statusPublikasi)}</td>
+                
+<td style="padding:10px;">${aman(t.statusPublikasi)}</td>
+<td style="padding:10px;white-space:nowrap;">
+  <button type="button"
+    onclick="editPembangunan('${aman(t.id)}')"
+    style="background:#1976d2;color:white;border:0;
+    padding:7px 12px;border-radius:6px;cursor:pointer;">
+    Edit
+  </button>
+
+  <button type="button"
+    onclick="hapusPembangunan('${aman(t.id)}')"
+    style="background:#dc3545;color:white;border:0;
+    padding:7px 12px;border-radius:6px;cursor:pointer;">
+    Hapus
+  </button>
+</td>
+
+                <th style="padding:10px;">Aksi</th>
               </tr>
             `).join('')}
           </tbody>
@@ -1702,7 +1785,128 @@ function escapeHTML(teks) {
     }[karakter];
   });
 }
+  document.getElementById('btnSimpanEditPembangunan')
+  .addEventListener('click', async function() {
 
+    const token = localStorage.getItem('tokenDKM');
+    const status = document.getElementById('statusEditPembangunan');
+    const id = document.getElementById('editIdPembangunan').value;
+
+    const data = {
+      tanggal: document.getElementById('editTanggalPembangunan').value,
+      jenis: document.getElementById('editJenisPembangunan').value,
+      kategori: document.getElementById('editKategoriPembangunan').value,
+      uraian: document.getElementById('editUraianPembangunan').value,
+      jumlah: document.getElementById('editJumlahPembangunan').value,
+      sumber: document.getElementById('editSumberPembangunan').value,
+      dicatatOleh: document.getElementById('editDicatatOlehPembangunan').value,
+      statusPublikasi: document.getElementById('editPublikasiPembangunan').value
+    };
+
+    if (!id) {
+      status.textContent = 'ID transaksi tidak ditemukan.';
+      return;
+    }
+
+    status.textContent = 'Menyimpan perubahan...';
+
+    try {
+      const response = await fetch('/api/proxy', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          action: 'editTransaksiPembangunan',
+          token: token,
+          id: id,
+          data: data
+        })
+      });
+
+      const hasil = await response.json();
+
+      if (!hasil.success) {
+        throw new Error(hasil.error || 'Gagal memperbarui transaksi.');
+      }
+
+      status.textContent = 'Transaksi berhasil diperbarui.';
+      document.getElementById('formEditPembangunan').style.display = 'none';
+
+      await muatRiwayatPembangunan();
+
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  });
+
+document.getElementById('btnBatalEditPembangunan')
+  .addEventListener('click', function() {
+    document.getElementById('formEditPembangunan').style.display = 'none';
+  });
+  async function hapusPembangunan(id) {
+
+  const konfirmasi = confirm(
+    'Apakah Anda yakin ingin menghapus transaksi pembangunan ini?'
+  );
+
+  if (!konfirmasi) return;
+
+  const token = localStorage.getItem('tokenDKM');
+
+  try {
+    const response = await fetch('/api/proxy', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        action: 'hapusTransaksiPembangunan',
+        token: token,
+        id: id
+      })
+    });
+
+    const hasil = await response.json();
+
+    if (!hasil.success) {
+      throw new Error(hasil.error || 'Gagal menghapus transaksi.');
+    }
+
+    alert('Transaksi pembangunan berhasil dihapus.');
+
+    await muatRiwayatPembangunan();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+function editPembangunan(id) {
+  const t = dataRiwayatPembangunan.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!t) {
+    alert('Data transaksi pembangunan tidak ditemukan.');
+    return;
+  }
+
+  document.getElementById('editIdPembangunan').value = t.id;
+  document.getElementById('editTanggalPembangunan').value = t.tanggal;
+  document.getElementById('editJenisPembangunan').value = t.jenis;
+  document.getElementById('editKategoriPembangunan').value = t.kategori;
+  document.getElementById('editUraianPembangunan').value = t.uraian;
+  document.getElementById('editJumlahPembangunan').value = t.jumlah;
+  document.getElementById('editSumberPembangunan').value = t.sumber || '';
+  document.getElementById('editDicatatOlehPembangunan').value = t.dicatatOleh || '';
+  document.getElementById('editPublikasiPembangunan').value = t.statusPublikasi;
+
+  document.getElementById('statusEditPembangunan').textContent = '';
+
+  const form = document.getElementById('formEditPembangunan');
+  form.style.display = 'block';
+  form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
     async function muatInformasiDKM() {
   const daftar = document.getElementById('daftarInformasiDKM');
   const token = localStorage.getItem('tokenDKM');
