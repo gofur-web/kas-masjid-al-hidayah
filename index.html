@@ -1940,7 +1940,88 @@ document.getElementById('btnBatalEditPembangunan')
     alert(error.message);
   }
 }
-  
+ 
+function cetakLaporanPembangunan(idElemen) {
+  const isi = document.getElementById(idElemen);
+
+  if (!isi) {
+    alert('Laporan tidak ditemukan.');
+    return;
+  }
+
+  const jendela = window.open('', '_blank');
+
+  if (!jendela) {
+    alert('Izinkan pop-up pada browser untuk mencetak laporan.');
+    return;
+  }
+
+  jendela.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Laporan Kas Pembangunan Masjid Al-Hidayah</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          padding: 20px;
+          color: #222;
+        }
+        h2, h3 {
+          text-align: center;
+        }
+        .cards {
+          display: flex;
+          gap: 12px;
+          margin: 20px 0;
+        }
+        .card {
+          flex: 1;
+          border: 1px solid #ccc;
+          padding: 12px;
+          border-radius: 8px;
+        }
+        .amount {
+          font-weight: bold;
+        }
+        button {
+          display: none !important;
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 15px;
+          font-size: 12px;
+        }
+        th, td {
+          border: 1px solid #999;
+          padding: 8px;
+          text-align: left;
+        }
+        th {
+          background: #eaf1f8;
+        }
+        @media print {
+          body { padding: 0; }
+        }
+      </style>
+    </head>
+    <body>
+      <h2>MASJID AL-HIDAYAH</h2>
+      <h3>LAPORAN KAS PEMBANGUNAN / RENOVASI</h3>
+      ${isi.innerHTML}
+    </body>
+    </html>
+  `);
+
+  jendela.document.close();
+  jendela.focus();
+
+  setTimeout(() => {
+    jendela.print();
+  }, 500);
+}
+ 
 // MEMUAT LAPORAN BULANAN KAS PEMBANGUNAN
 async function muatLaporanBulananPembangunan() {
   const bulan = document.getElementById(
@@ -1982,6 +2063,9 @@ async function muatLaporanBulananPembangunan() {
 
     const rupiah = nilai => formatRupiah(Number(nilai) || 0);
 
+   
+    const transaksi = data.transaksi || [];
+
     let html = `
       <h3>📊 Laporan Bulan ${escapeHTML(bulan)}</h3>
 
@@ -1999,9 +2083,52 @@ async function muatLaporanBulananPembangunan() {
           <div class="amount">${rupiah(data.saldo)}</div>
         </div>
       </div>
+
+      <div style="margin-top:25px;">
+        <button type="button"
+          onclick="cetakLaporanPembangunan('hasilLaporanBulananPembangunan')"
+          style="background:#126b45;color:white;padding:12px 18px;
+          border:0;border-radius:8px;cursor:pointer;">
+          🖨️ Cetak / Download PDF
+        </button>
+      </div>
+
+      <h3 style="margin-top:25px;">Rincian Transaksi</h3>
+
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr style="background:#eaf1f8;">
+              <th style="padding:10px;border:1px solid #ddd;">No.</th>
+              <th style="padding:10px;border:1px solid #ddd;">Tanggal</th>
+              <th style="padding:10px;border:1px solid #ddd;">Jenis</th>
+              <th style="padding:10px;border:1px solid #ddd;">Kategori</th>
+              <th style="padding:10px;border:1px solid #ddd;">Uraian</th>
+              <th style="padding:10px;border:1px solid #ddd;">Jumlah</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${
+              transaksi.length
+              ? transaksi.map((t, i) => `
+                <tr>
+                  <td style="padding:9px;border:1px solid #ddd;">${i + 1}</td>
+                  <td style="padding:9px;border:1px solid #ddd;">${escapeHTML(t.tanggal)}</td>
+                  <td style="padding:9px;border:1px solid #ddd;">${escapeHTML(t.jenis)}</td>
+                  <td style="padding:9px;border:1px solid #ddd;">${escapeHTML(t.kategori)}</td>
+                  <td style="padding:9px;border:1px solid #ddd;">${escapeHTML(t.uraian)}</td>
+                  <td style="padding:9px;border:1px solid #ddd;text-align:right;">${rupiah(t.jumlah)}</td>
+                </tr>
+              `).join('')
+              : '<tr><td colspan="6" style="padding:12px;text-align:center;">Belum ada transaksi pada bulan ini.</td></tr>'
+            }
+          </tbody>
+        </table>
+      </div>
     `;
 
     hasilDiv.innerHTML = html;
+
 
   } catch (error) {
     hasilDiv.innerHTML =
@@ -2074,6 +2201,9 @@ async function muatLaporanTahunanPembangunan() {
 
     const rupiah = nilai => formatRupiah(Number(nilai) || 0);
 
+    
+    const transaksi = data.transaksi || [];
+
     hasilDiv.innerHTML = `
       <h3>📈 Laporan Tahun ${escapeHTML(tahun)}</h3>
 
@@ -2092,6 +2222,48 @@ async function muatLaporanTahunanPembangunan() {
           <h3>Saldo</h3>
           <div class="amount">${rupiah(data.saldo)}</div>
         </div>
+      </div>
+
+      <div style="margin-top:25px;">
+        <button type="button"
+          onclick="cetakLaporanPembangunan('hasilLaporanTahunanPembangunan')"
+          style="background:#126b45;color:white;padding:12px 18px;
+          border:0;border-radius:8px;cursor:pointer;">
+          🖨️ Cetak / Download PDF
+        </button>
+      </div>
+
+      <h3 style="margin-top:25px;">Rincian Transaksi Tahunan</h3>
+
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr style="background:#eaf1f8;">
+              <th style="padding:10px;border:1px solid #ddd;">No.</th>
+              <th style="padding:10px;border:1px solid #ddd;">Tanggal</th>
+              <th style="padding:10px;border:1px solid #ddd;">Jenis</th>
+              <th style="padding:10px;border:1px solid #ddd;">Kategori</th>
+              <th style="padding:10px;border:1px solid #ddd;">Uraian</th>
+              <th style="padding:10px;border:1px solid #ddd;">Jumlah</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${
+              transaksi.length
+              ? transaksi.map((t, i) => `
+                <tr>
+                  <td style="padding:9px;border:1px solid #ddd;">${i + 1}</td>
+                  <td style="padding:9px;border:1px solid #ddd;">${escapeHTML(t.tanggal)}</td>
+                  <td style="padding:9px;border:1px solid #ddd;">${escapeHTML(t.jenis)}</td>
+                  <td style="padding:9px;border:1px solid #ddd;">${escapeHTML(t.kategori)}</td>
+                  <td style="padding:9px;border:1px solid #ddd;">${escapeHTML(t.uraian)}</td>
+                  <td style="padding:9px;border:1px solid #ddd;text-align:right;">${rupiah(t.jumlah)}</td>
+                </tr>
+              `).join('')
+              : '<tr><td colspan="6" style="padding:12px;text-align:center;">Belum ada transaksi pada tahun ini.</td></tr>'
+            }
+          </tbody>
+        </table>
       </div>
     `;
 
