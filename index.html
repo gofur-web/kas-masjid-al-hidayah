@@ -2420,39 +2420,7 @@ async function muatLaporanTahunanPembangunan() {
       </div>
     `;
 
-      <h3 style="margin-top:25px;">Rincian Transaksi Tahunan</h3>
-
-      <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;">
-          <thead>
-            <tr style="background:#eaf1f8;">
-              <th style="padding:10px;border:1px solid #ddd;">No.</th>
-              <th style="padding:10px;border:1px solid #ddd;">Tanggal</th>
-              <th style="padding:10px;border:1px solid #ddd;">Jenis</th>
-              <th style="padding:10px;border:1px solid #ddd;">Kategori</th>
-              <th style="padding:10px;border:1px solid #ddd;">Uraian</th>
-              <th style="padding:10px;border:1px solid #ddd;">Jumlah</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${
-              transaksi.length
-              ? transaksi.map((t, i) => `
-                <tr>
-                  <td style="padding:9px;border:1px solid #ddd;">${i + 1}</td>
-                  <td style="padding:9px;border:1px solid #ddd;">${escapeHTML(t.tanggal)}</td>
-                  <td style="padding:9px;border:1px solid #ddd;">${escapeHTML(t.jenis)}</td>
-                  <td style="padding:9px;border:1px solid #ddd;">${escapeHTML(t.kategori)}</td>
-                  <td style="padding:9px;border:1px solid #ddd;">${escapeHTML(t.uraian)}</td>
-                  <td style="padding:9px;border:1px solid #ddd;text-align:right;">${rupiah(t.jumlah)}</td>
-                </tr>
-              `).join('')
-              : '<tr><td colspan="6" style="padding:12px;text-align:center;">Belum ada transaksi pada tahun ini.</td></tr>'
-            }
-          </tbody>
-        </table>
-      </div>
-    `;
+      
 
   } catch (error) {
     hasilDiv.innerHTML =
