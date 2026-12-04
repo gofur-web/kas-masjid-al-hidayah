@@ -1941,6 +1941,7 @@ document.getElementById('btnBatalEditPembangunan')
   }
 }
  
+
 function cetakLaporanPembangunan(idElemen) {
   const isi = document.getElementById(idElemen);
 
@@ -1956,60 +1957,158 @@ function cetakLaporanPembangunan(idElemen) {
     return;
   }
 
+  // Salin isi laporan tanpa tombol cetak
+  const salinan = isi.cloneNode(true);
+  salinan.querySelectorAll('button').forEach(tombol => tombol.remove());
+
   jendela.document.write(`
     <!DOCTYPE html>
     <html>
     <head>
+      <meta charset="UTF-8">
       <title>Laporan Kas Pembangunan Masjid Al-Hidayah</title>
+
       <style>
+        @page {
+          size: A4 portrait;
+          margin: 18mm;
+        }
+
         body {
           font-family: Arial, sans-serif;
-          padding: 20px;
           color: #222;
+          font-size: 12px;
+          line-height: 1.5;
         }
-        h2, h3 {
+
+        .kop {
           text-align: center;
+          border-bottom: 3px double #222;
+          padding-bottom: 12px;
+          margin-bottom: 20px;
         }
+
+        .kop h2 {
+          margin: 0;
+          font-size: 20px;
+        }
+
+        .kop p {
+          margin: 4px 0;
+        }
+
+        .judul {
+          text-align: center;
+          margin-bottom: 20px;
+        }
+
+        .judul h3 {
+          margin: 0;
+          font-size: 16px;
+        }
+
         .cards {
           display: flex;
-          gap: 12px;
-          margin: 20px 0;
+          gap: 10px;
+          margin: 15px 0;
         }
+
         .card {
           flex: 1;
-          border: 1px solid #ccc;
-          padding: 12px;
-          border-radius: 8px;
+          border: 1px solid #999;
+          padding: 10px;
+          border-radius: 5px;
         }
+
+        .card h3 {
+          font-size: 12px;
+          margin: 0 0 8px;
+        }
+
         .amount {
           font-weight: bold;
+          font-size: 13px;
         }
-        button {
-          display: none !important;
-        }
+
         table {
           width: 100%;
           border-collapse: collapse;
-          margin-top: 15px;
-          font-size: 12px;
+          margin-top: 12px;
+          font-size: 10px;
         }
+
         th, td {
-          border: 1px solid #999;
-          padding: 8px;
-          text-align: left;
+          border: 1px solid #777;
+          padding: 7px;
         }
+
         th {
-          background: #eaf1f8;
+          background: #eaf1f8 !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
         }
+
+        .ttd {
+          display: flex;
+          justify-content: space-between;
+          margin-top: 55px;
+          text-align: center;
+        }
+
+        .kolom-ttd {
+          width: 40%;
+        }
+
+        .ruang-ttd {
+          height: 65px;
+        }
+
         @media print {
-          body { padding: 0; }
+          button {
+            display: none !important;
+          }
+
+          .cards {
+            display: flex !important;
+          }
+
+          tr {
+            page-break-inside: avoid;
+          }
         }
       </style>
     </head>
+
     <body>
-      <h2>MASJID AL-HIDAYAH</h2>
-      <h3>LAPORAN KAS PEMBANGUNAN / RENOVASI</h3>
-      ${isi.innerHTML}
+
+      <div class="kop">
+        <h2>MASJID AL-HIDAYAH</h2>
+        <p>Perumahan Taman Pesona Rajeg Mulya</p>
+        <p>RT 04 / RW 004</p>
+      </div>
+
+      <div class="judul">
+        <h3>LAPORAN KAS PEMBANGUNAN / RENOVASI</h3>
+      </div>
+
+      ${salinan.innerHTML}
+
+      <div class="ttd">
+        <div class="kolom-ttd">
+          Mengetahui,<br>
+          Ketua Pembangunan
+          <div class="ruang-ttd"></div>
+          <strong>(....................................)</strong>
+        </div>
+
+        <div class="kolom-ttd">
+          Rajeg Mulya, ....................<br>
+          Bendahara
+          <div class="ruang-ttd"></div>
+          <strong>(....................................)</strong>
+        </div>
+      </div>
+
     </body>
     </html>
   `);
@@ -2021,6 +2120,7 @@ function cetakLaporanPembangunan(idElemen) {
     jendela.print();
   }, 500);
 }
+
  
 // MEMUAT LAPORAN BULANAN KAS PEMBANGUNAN
 async function muatLaporanBulananPembangunan() {
