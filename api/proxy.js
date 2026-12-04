@@ -61,7 +61,8 @@ export default async function handler(req, res) {
        'simpanTransaksiPembangunan',
        'editTransaksiPembangunan',
        'hapusTransaksiPembangunan',
-
+        'getLaporanBulananPembangunan',
+       'getLaporanTahunanPembangunan',
         
       ].includes(body.action)) {
         return res.status(400).json({
