@@ -724,7 +724,7 @@
 
 <!-- LAPORAN BULANAN KAS PEMBANGUNAN -->
 <div id="laporanBulananPembangunan" class="section"
-     style="margin-top:25px;">
+     style="margin-top:25px;display:none;">
 
   <h2>📊 Laporan Bulanan Kas Pembangunan</h2>
 
@@ -753,7 +753,7 @@
 
 <!-- LAPORAN TAHUNAN KAS PEMBANGUNAN -->
 <div id="laporanTahunanPembangunan" class="section"
-     style="margin-top:25px;">
+     style="margin-top:25px;display:none;">
 
   <h2>📈 Laporan Tahunan Kas Pembangunan</h2>
 
@@ -993,8 +993,13 @@
 </div>
 </div>
   <footer>
-    Sistem Informasi Kas Masjid Al-Hidayah
-  </footer>
+  Sistem Informasi Kas Masjid Al-Hidayah
+  <br>
+  Aplikasi pengolahan kas Masjid Al-Hidayah
+  dikembangkan oleh Abdul Gofur.
+  <br>
+  Hak Cipta Dilindungi.
+</footer>
 <script>
   function formatRupiah(angka) {
     return new Intl.NumberFormat('id-ID', {
@@ -1312,6 +1317,8 @@ document.getElementById('formLoginDKM')
       document.getElementById('panelInformasiDKM').style.display = 'block';
       document.getElementById('panelAnggotaDKM').style.display = 'block';
       document.getElementById('panelPembangunan').style.display = 'block';
+      document.getElementById('laporanBulananPembangunan').style.display = 'block';
+      document.getElementById('laporanTahunanPembangunan').style.display = 'block';
       document.getElementById('areaInformasiTambahan').style.display = 'block';
 
 document.getElementById('tanggalPembangunan').value =
@@ -1364,6 +1371,8 @@ document.getElementById('btnLogoutDKM')
     document.getElementById('panelInformasiDKM').style.display = 'none';
     document.getElementById('panelAnggotaDKM').style.display = 'none';
     document.getElementById('panelPembangunan').style.display = 'none';
+    document.getElementById('laporanBulananPembangunan').style.display = 'none';
+    document.getElementById('laporanTahunanPembangunan').style.display = 'none';
     document.getElementById('areaInformasiTambahan').style.display = 'none';
     document.getElementById('panelLogAktivitasDKM').style.display = 'none';
     document.getElementById('formLoginDKM').style.display = 'block';
@@ -2059,6 +2068,7 @@ function cetakLaporanPembangunan(idElemen) {
     </head>
 
     <body>
+    
       <div class="kop">
         <h2>MASJID AL-HIDAYAH</h2>
         <p>Perumahan Taman Pesona Rajeg Mulya</p>
