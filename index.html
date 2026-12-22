@@ -302,6 +302,7 @@
 </div>
  <div id="panelTransaksiDKM" style="display:none;">
    <h2>📊 Ringkasan Kas DKM</h2>
+   <div id="ringkasanKasDKM" style="display:none;">
   <div class="cards">
   <div class="card">
     <h3>Saldo Kas</h3>
@@ -482,6 +483,7 @@
   <p>Riwayat transaksi belum dimuat.</p>
 </div>
 </div>
+    <div id="areaLaporanDKM" style="display:none;">
  <!-- LAPORAN KEUANGAN BULANAN -->
 <div class="section" style="margin-top:25px;">
 
@@ -552,7 +554,7 @@
         <div class="amount" id="pengeluaran">Memuat...</div>
       </div>
     </div>
-   
+   </div>
 <!-- PANEL KAS PEMBANGUNAN -->
 <div id="panelPembangunan" class="section"
      style="max-width:1000px;margin:20px auto;display:none;">
@@ -995,11 +997,7 @@
   <footer>
   Sistem Informasi Kas Masjid Al-Hidayah
   <br>
-  Aplikasi pengolahan kas Masjid Al-Hidayah
-  dikembangkan oleh Abdul Gofur.
-  <br>
-  Hak Cipta Dilindungi.
-</footer>
+ </footer>
 <script>
   function formatRupiah(angka) {
     return new Intl.NumberFormat('id-ID', {
@@ -1320,6 +1318,8 @@ document.getElementById('formLoginDKM')
       document.getElementById('laporanBulananPembangunan').style.display = 'block';
       document.getElementById('laporanTahunanPembangunan').style.display = 'block';
       document.getElementById('areaInformasiTambahan').style.display = 'block';
+      document.getElementById('areaLaporanDKM').style.display = 'block';
+      document.getElementById('ringkasanKasDKM').style.display = 'block';
 
 document.getElementById('tanggalPembangunan').value =
   new Date().toLocaleDateString('en-CA');
@@ -1374,6 +1374,8 @@ document.getElementById('btnLogoutDKM')
     document.getElementById('laporanBulananPembangunan').style.display = 'none';
     document.getElementById('laporanTahunanPembangunan').style.display = 'none';
     document.getElementById('areaInformasiTambahan').style.display = 'none';
+    document.getElementById('areaLaporanDKM').style.display = 'none';
+    document.getElementById('ringkasanKasDKM').style.display = 'none';
     document.getElementById('panelLogAktivitasDKM').style.display = 'none';
     document.getElementById('formLoginDKM').style.display = 'block';
 
