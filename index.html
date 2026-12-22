@@ -540,21 +540,25 @@
 <!-- AKHIR LAPORAN KEUANGAN TAHUNAN -->
 </div>
 </div>
-    <div class="cards">
-      <div class="card">
-        <h3>Saldo Kas</h3>
-        <div class="amount" id="saldo">Memuat...</div>
-      </div>
-      <div class="card">
-        <h3>Total Pemasukan</h3>
-        <div class="amount" id="pemasukan">Memuat...</div>
-      </div>
-      <div class="card">
-        <h3>Total Pengeluaran</h3>
-        <div class="amount" id="pengeluaran">Memuat...</div>
-      </div>
+    <div id="ringkasanKasPublik" style="display:none;">
+  <div class="cards">
+    <div class="card">
+      <h3>Saldo Kas</h3>
+      <div class="amount" id="saldo">Memuat...</div>
     </div>
-   </div>
+
+    <div class="card">
+      <h3>Total Pemasukan</h3>
+      <div class="amount" id="pemasukan">Memuat...</div>
+    </div>
+
+    <div class="card">
+      <h3>Total Pengeluaran</h3>
+      <div class="amount" id="pengeluaran">Memuat...</div>
+    </div>
+  </div>
+</div>
+</div>
 <!-- PANEL KAS PEMBANGUNAN -->
 <div id="panelPembangunan" class="section"
      style="max-width:1000px;margin:20px auto;display:none;">
@@ -1320,6 +1324,7 @@ document.getElementById('formLoginDKM')
       document.getElementById('areaInformasiTambahan').style.display = 'block';
       document.getElementById('areaLaporanDKM').style.display = 'block';
       document.getElementById('ringkasanKasDKM').style.display = 'block';
+      document.getElementById('ringkasanKasPublik').style.display = 'block';
 
 document.getElementById('tanggalPembangunan').value =
   new Date().toLocaleDateString('en-CA');
@@ -1376,6 +1381,7 @@ document.getElementById('btnLogoutDKM')
     document.getElementById('areaInformasiTambahan').style.display = 'none';
     document.getElementById('areaLaporanDKM').style.display = 'none';
     document.getElementById('ringkasanKasDKM').style.display = 'none';
+    document.getElementById('ringkasanKasPublik').style.display = 'none';
     document.getElementById('panelLogAktivitasDKM').style.display = 'none';
     document.getElementById('formLoginDKM').style.display = 'block';
 
