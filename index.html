@@ -187,7 +187,7 @@
 
   <main>
     
-<div class="section" style="max-width:500px;margin:0 auto 22px;">
+<div id="loginContainer" class="section" style="max-width:500px;margin:0 auto 22px;">
   <h2>🔐 Login Pengurus DKM</h2>
   <p>Masukkan Password untuk mengakses pengelolaan kas masjid.</p>
 
@@ -956,7 +956,7 @@
 </div>
 <!-- AKHIR INFORMASI DAN CATATAN DKM -->
 </div>
-
+<div id="areaInformasiTambahan" style="display:none;">
 <!-- GRAFIK KEUANGAN MASJID -->
 <div class="section" style="margin-top:25px;">
 
@@ -991,7 +991,7 @@
     <p>Memuat transaksi...</p>
   </div>
 </div>
-
+</div>
   <footer>
     Sistem Informasi Kas Masjid Al-Hidayah
   </footer>
@@ -1312,6 +1312,7 @@ document.getElementById('formLoginDKM')
       document.getElementById('panelInformasiDKM').style.display = 'block';
       document.getElementById('panelAnggotaDKM').style.display = 'block';
       document.getElementById('panelPembangunan').style.display = 'block';
+      document.getElementById('areaInformasiTambahan').style.display = 'block';
 
 document.getElementById('tanggalPembangunan').value =
   new Date().toLocaleDateString('en-CA');
@@ -1363,6 +1364,7 @@ document.getElementById('btnLogoutDKM')
     document.getElementById('panelInformasiDKM').style.display = 'none';
     document.getElementById('panelAnggotaDKM').style.display = 'none';
     document.getElementById('panelPembangunan').style.display = 'none';
+    document.getElementById('areaInformasiTambahan').style.display = 'none';
     document.getElementById('panelLogAktivitasDKM').style.display = 'none';
     document.getElementById('formLoginDKM').style.display = 'block';
 
